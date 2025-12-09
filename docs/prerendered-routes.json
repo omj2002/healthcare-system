@@ -1,0 +1,10 @@
+{
+  "routes": [
+    "/appointments",
+    "/dashboard",
+    "/doctors",
+    "/medical-records",
+    "/patients",
+    "/payments"
+  ]
+}

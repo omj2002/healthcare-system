@@ -1,0 +1,166 @@
+<div class="patient-detail-container" *ngIf="patient">
+  <a routerLink="/patients" class="back-link">← Back to Patients</a>
+  
+  <div class="patient-header-card">
+    <div class="patient-avatar-large">{{ patient.name.charAt(0) }}</div>
+    <div class="patient-header-info">
+      <h1>{{ patient.name }}</h1>
+      <p class="patient-id">Patient ID: {{ patient.id }}</p>
+      <div class="patient-badges">
+        <span class="badge age">{{ patient.age }} years old</span>
+        <span class="badge gender">{{ patient.gender }}</span>
+        <span class="badge blood-group">{{ patient.bloodGroup }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="info-card">
+      <h2>Personal Information</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Email:</span>
+          <span class="value">{{ patient.email }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Phone:</span>
+          <span class="value">{{ patient.phone }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Address:</span>
+          <span class="value">{{ patient.address }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Registration Date:</span>
+          <span class="value">{{ patient.registrationDate }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2>Emergency Contact</h2>
+      <div class="emergency-info">
+        <div class="info-item">
+          <span class="label">Name:</span>
+          <span class="value">{{ patient.emergencyContact.name }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Phone:</span>
+          <span class="value">{{ patient.emergencyContact.phone }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Relation:</span>
+          <span class="value">{{ patient.emergencyContact.relation }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2>Medical History</h2>
+      <div class="medical-list">
+        <span *ngFor="let condition of patient.medicalHistory" class="medical-badge">
+          {{ condition }}
+        </span>
+        <span *ngIf="patient.medicalHistory.length === 0" class="no-data">No medical history recorded</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2>Allergies</h2>
+      <div class="medical-list">
+        <span *ngFor="let allergy of patient.allergies" class="allergy-badge">
+          {{ allergy }}
+        </span>
+        <span *ngIf="patient.allergies.length === 0" class="no-data">No known allergies</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="appointments-section">
+    <h2>Appointments ({{ appointments.length }})</h2>
+    <div class="appointments-list">
+      <div *ngFor="let appointment of appointments" class="appointment-card">
+        <div class="appointment-header">
+          <h3>{{ appointment.doctorName }}</h3>
+          <span class="status-badge" [class.scheduled]="appointment.status === 'Scheduled'"
+                [class.completed]="appointment.status === 'Completed'">
+            {{ appointment.status }}
+          </span>
+        </div>
+        <div class="appointment-details">
+          <p><strong>Specialization:</strong> {{ appointment.specialization }}</p>
+          <p><strong>Date:</strong> {{ appointment.date }}</p>
+          <p><strong>Time:</strong> {{ appointment.time }}</p>
+          <p><strong>Reason:</strong> {{ appointment.reason }}</p>
+          <p *ngIf="appointment.notes"><strong>Notes:</strong> {{ appointment.notes }}</p>
+        </div>
+      </div>
+      <p *ngIf="appointments.length === 0" class="empty-state">No appointments found</p>
+    </div>
+  </div>
+
+  <div class="records-section">
+    <h2>Medical Records ({{ medicalRecords.length }})</h2>
+    <div class="records-list">
+      <div *ngFor="let record of medicalRecords" class="record-card">
+        <div class="record-header">
+          <h3>{{ record.diagnosis }}</h3>
+          <span class="record-date">{{ record.date }}</span>
+        </div>
+        <p class="doctor-name">Dr. {{ record.doctorName }}</p>
+        
+        <div class="record-section">
+          <h4>Symptoms</h4>
+          <div class="symptoms-list">
+            <span *ngFor="let symptom of record.symptoms" class="symptom-badge">
+              {{ symptom }}
+            </span>
+          </div>
+        </div>
+
+        <div class="record-section">
+          <h4>Vitals</h4>
+          <div class="vitals-grid">
+            <div class="vital-item">
+              <span class="vital-label">Blood Pressure:</span>
+              <span class="vital-value">{{ record.vitals.bloodPressure }}</span>
+            </div>
+            <div class="vital-item">
+              <span class="vital-label">Heart Rate:</span>
+              <span class="vital-value">{{ record.vitals.heartRate }} bpm</span>
+            </div>
+            <div class="vital-item">
+              <span class="vital-label">Temperature:</span>
+              <span class="vital-value">{{ record.vitals.temperature }}</span>
+            </div>
+            <div class="vital-item">
+              <span class="vital-label">Weight:</span>
+              <span class="vital-value">{{ record.vitals.weight }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="record-section">
+          <h4>Prescription</h4>
+          <div class="prescription-list">
+            <div *ngFor="let med of record.prescription" class="prescription-item">
+              <strong>{{ med.medication }}</strong>
+              <span>{{ med.dosage }} - {{ med.duration }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="record-section" *ngIf="record.notes">
+          <h4>Notes</h4>
+          <p class="notes-text">{{ record.notes }}</p>
+        </div>
+      </div>
+      <p *ngIf="medicalRecords.length === 0" class="empty-state">No medical records found</p>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!patient" class="loading">
+  <p>Loading patient information...</p>
+</div>
+

@@ -1,0 +1,81 @@
+[
+  {
+    "id": 1,
+    "patientId": 1,
+    "patientName": "Rohit Kumar",
+    "doctorId": 1,
+    "doctorName": "Dr. Manoj singh",
+    "specialization": "Cardiology",
+    "date": "2024-01-15",
+    "time": "10:00 AM",
+    "status": "Scheduled",
+    "reason": "Routine checkup",
+    "notes": "Follow-up for hypertension"
+  },
+  {
+    "id": 2,
+    "patientId": 2,
+    "patientName": "Jasmin meena",
+    "doctorId": 2,
+    "doctorName": "Dr. satish more",
+    "specialization": "Pediatrics",
+    "date": "2024-01-16",
+    "time": "2:00 PM",
+    "status": "Scheduled",
+    "reason": "Asthma consultation",
+    "notes": "Review medication"
+  },
+  {
+    "id": 3,
+    "patientId": 3,
+    "patientName": "Samay Sharma",
+    "doctorId": 1,
+    "doctorName": "Dr. Aakash patel",
+    "specialization": "Cardiology",
+    "date": "2024-01-14",
+    "time": "11:00 AM",
+    "status": "Completed",
+    "reason": "Heart disease follow-up",
+    "notes": "Patient responded well to treatment"
+  },
+  {
+    "id": 4,
+    "patientId": 4,
+    "patientName": "Karan singh",
+    "doctorId": 4,
+    "doctorName": "Dr. Sanjay patel",
+    "specialization": "Dermatology",
+    "date": "2024-01-17",
+    "time": "3:00 PM",
+    "status": "Scheduled",
+    "reason": "Skin examination",
+    "notes": "First visit"
+  },
+  {
+    "id": 5,
+    "patientId": 5,
+    "patientName": "Rajesh kumar",
+    "doctorId": 3,
+    "doctorName": "Dr. Arun kumar sharma",
+    "specialization": "Orthopedics",
+    "date": "2024-01-18",
+    "time": "9:00 AM",
+    "status": "Scheduled",
+    "reason": "Arthritis consultation",
+    "notes": "Knee pain evaluation"
+  },
+  {
+    "id": 6,
+    "patientId": 1,
+    "patientName": "Rajesh kumar",
+    "doctorId": 6,
+    "doctorName": "Dr. Arun kumar sharma",
+    "specialization": "General Medicine",
+    "date": "2024-01-13",
+    "time": "2:30 PM",
+    "status": "Completed",
+    "reason": "General health check",
+    "notes": "All vitals normal"
+  }
+]
+

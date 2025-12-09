@@ -1,0 +1,93 @@
+[
+  {
+    "id": 1,
+    "name": "Rohit Kumar",
+    "age": 45,
+    "gender": "Male",
+    "email": "rohit.kumar@email.com",
+    "phone": "+1-555-0101",
+    "address": "123 Main St, City, State 12345",
+    "bloodGroup": "O+",
+    "emergencyContact": {
+      "name": "Rajesh kumar",
+      "phone": "+1-555-0102",
+      "relation": "Spouse"
+    },
+    "medicalHistory": ["Hypertension", "Diabetes Type 2"],
+    "allergies": ["Penicillin"],
+    "registrationDate": "2023-01-15"
+  },
+  {
+    "id": 2,
+    "name": "Jasmin meena",
+    "age": 32,
+    "gender": "Female",
+    "email": "jasmin.meena@email.com",
+    "phone": "+1-555-0201",
+    "address": "456 Oak Ave, City, State 12346",
+    "bloodGroup": "A+",
+    "emergencyContact": {
+      "name": "Rajesh kumar",
+      "phone": "+1-555-0202",
+      "relation": "Brother"
+    },
+    "medicalHistory": ["Asthma"],
+    "allergies": ["Dust", "Pollen"],
+    "registrationDate": "2023-02-20"
+  },
+  {
+    "id": 3,
+    "name": "Samay Sharma",
+    "age": 58,
+    "gender": "Male",
+    "email": "samay.sharma@email.com",
+    "phone": "+1-555-0301",
+    "address": "789 Pine Rd, City, State 12347",
+    "bloodGroup": "B+",
+    "emergencyContact": {
+      "name": "Rajesh kumar",
+      "phone": "+1-555-0302",
+      "relation": "Wife"
+    },
+    "medicalHistory": ["Heart Disease", "High Cholesterol"],
+    "allergies": [],
+    "registrationDate": "2023-03-10"
+  },
+  {
+    "id": 4,
+    "name": "Karan singh",
+    "age": 28,
+    "gender": "Female",
+    "email": "karan.singh@email.com",
+    "phone": "+1-555-0401",
+    "address": "321 Elm St, City, State 12348",
+    "bloodGroup": "AB+",
+    "emergencyContact": {
+    "name": "Rajesh kumar",
+      "phone": "+1-555-0402",
+      "relation": "Father"
+    },
+    "medicalHistory": [],
+    "allergies": ["Shellfish"],
+    "registrationDate": "2023-04-05"
+  },
+  {
+    "id": 5,
+    "name": "Rajesh kumar",
+    "age": 50,
+    "gender": "Male",
+    "email": "rajesh.kumar@email.com",
+    "phone": "+1-555-0501",
+    "address": "654 Maple Dr, City, State 12349",
+    "bloodGroup": "O-",
+    "emergencyContact": {
+    "name": "Rajesh kumar",
+      "phone": "+1-555-0502",
+      "relation": "Sister"
+    },
+    "medicalHistory": ["Arthritis"],
+    "allergies": ["Latex"],
+    "registrationDate": "2023-05-12"
+  }
+]
+

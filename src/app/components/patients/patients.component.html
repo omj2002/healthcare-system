@@ -1,0 +1,175 @@
+<div class="patients-container">
+  <div class="header">
+    <h1 class="page-title">Patients</h1>
+    <div class="header-actions">
+      <div class="search-box">
+        <input
+          type="text"
+          placeholder="Search patients by name, email, phone, or blood group..."
+          [(ngModel)]="searchTerm"
+          (input)="onSearch()"
+          class="search-input"
+        />
+        <span class="search-icon">🔍</span>
+      </div>
+      <button class="add-btn" (click)="openAddForm()">+ Add Patient</button>
+    </div>
+  </div>
+
+  <div class="patients-grid">
+    <div *ngFor="let patient of filteredPatients" class="patient-card">
+      <div class="patient-header">
+        <div class="patient-avatar">{{ patient.name.charAt(0) }}</div>
+        <div class="patient-info">
+          <h3>{{ patient.name }}</h3>
+          <p class="patient-id">ID: {{ patient.id }}</p>
+        </div>
+      </div>
+      
+      <div class="patient-details">
+        <div class="detail-item">
+          <span class="label">Age:</span>
+          <span class="value">{{ patient.age }} years</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Gender:</span>
+          <span class="value">{{ patient.gender }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Blood Group:</span>
+          <span class="value blood-group">{{ patient.bloodGroup }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Email:</span>
+          <span class="value">{{ patient.email }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Phone:</span>
+          <span class="value">{{ patient.phone }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Medical History:</span>
+          <span class="value">
+            <span *ngFor="let condition of patient.medicalHistory" class="badge">
+              {{ condition }}
+            </span>
+            <span *ngIf="patient.medicalHistory.length === 0" class="no-data">None</span>
+          </span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Allergies:</span>
+          <span class="value">
+            <span *ngFor="let allergy of patient.allergies" class="badge allergy">
+              {{ allergy }}
+            </span>
+            <span *ngIf="patient.allergies.length === 0" class="no-data">None</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="patient-footer">
+        <div class="emergency-contact">
+          <strong>Emergency:</strong> {{ patient.emergencyContact.name }} ({{ patient.emergencyContact.relation }})
+        </div>
+        <div class="action-buttons">
+          <a [routerLink]="['/patients', patient.id]" class="view-btn">View</a>
+          <button class="edit-btn" (click)="openEditForm(patient)">Edit</button>
+          <button class="delete-btn" (click)="deletePatient(patient.id)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="filteredPatients.length === 0" class="empty-state">
+    <p>No patients found matching your search criteria.</p>
+  </div>
+
+  <!-- Patient Form Modal -->
+  <div *ngIf="showForm" class="modal-overlay" (click)="closeForm()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ editingPatient ? 'Edit Patient' : 'Add New Patient' }}</h2>
+        <button class="close-btn" (click)="closeForm()">×</button>
+      </div>
+      <form [formGroup]="patientForm" (ngSubmit)="savePatient()" class="patient-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name *</label>
+            <input type="text" formControlName="name" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>Age *</label>
+            <input type="number" formControlName="age" class="form-control" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Gender *</label>
+            <select formControlName="gender" class="form-control">
+              <option value="">Select</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Blood Group *</label>
+            <select formControlName="bloodGroup" class="form-control">
+              <option value="">Select</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" formControlName="email" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Phone *</label>
+          <input type="text" formControlName="phone" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Address *</label>
+          <input type="text" formControlName="address" class="form-control" />
+        </div>
+        <div class="form-section">
+          <h3>Emergency Contact</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Name *</label>
+              <input type="text" formControlName="emergencyContactName" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>Phone *</label>
+              <input type="text" formControlName="emergencyContactPhone" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>Relation *</label>
+              <input type="text" formControlName="emergencyContactRelation" class="form-control" />
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Medical History (comma separated)</label>
+          <input type="text" formControlName="medicalHistory" class="form-control" placeholder="e.g., Hypertension, Diabetes" />
+        </div>
+        <div class="form-group">
+          <label>Allergies (comma separated)</label>
+          <input type="text" formControlName="allergies" class="form-control" placeholder="e.g., Penicillin, Dust" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="cancel-btn" (click)="closeForm()">Cancel</button>
+          <button type="submit" class="save-btn" [disabled]="!patientForm.valid">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+

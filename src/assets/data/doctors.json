@@ -1,0 +1,75 @@
+[
+  {
+    "id": 1,
+    "name": "Dr. James Wilson",
+    "specialization": "Cardiology",
+    "email": "james.wilson@hospital.com",
+    "phone": "+1-555-1001",
+    "experience": 15,
+    "qualifications": ["MD", "FACC"],
+    "department": "Cardiology",
+    "availability": "Mon-Fri, 9AM-5PM",
+    "consultationFee": 200
+  },
+  {
+    "id": 2,
+    "name": "Dr. Maria Garcia",
+    "specialization": "Pediatrics",
+    "email": "maria.garcia@hospital.com",
+    "phone": "+1-555-1002",
+    "experience": 12,
+    "qualifications": ["MD", "FAAP"],
+    "department": "Pediatrics",
+    "availability": "Mon-Sat, 8AM-4PM",
+    "consultationFee": 150
+  },
+  {
+    "id": 3,
+    "name": "Dr. David Lee",
+    "specialization": "Orthopedics",
+    "email": "david.lee@hospital.com",
+    "phone": "+1-555-1003",
+    "experience": 18,
+    "qualifications": ["MD", "FACS"],
+    "department": "Orthopedics",
+    "availability": "Tue-Sat, 10AM-6PM",
+    "consultationFee": 250
+  },
+  {
+    "id": 4,
+    "name": "Dr. Jennifer Martinez",
+    "specialization": "Dermatology",
+    "email": "jennifer.martinez@hospital.com",
+    "phone": "+1-555-1004",
+    "experience": 10,
+    "qualifications": ["MD", "FAAD"],
+    "department": "Dermatology",
+    "availability": "Mon-Fri, 9AM-5PM",
+    "consultationFee": 180
+  },
+  {
+    "id": 5,
+    "name": "Dr. Christopher Taylor",
+    "specialization": "Neurology",
+    "email": "christopher.taylor@hospital.com",
+    "phone": "+1-555-1005",
+    "experience": 20,
+    "qualifications": ["MD", "FAAN"],
+    "department": "Neurology",
+    "availability": "Mon-Thu, 8AM-4PM",
+    "consultationFee": 300
+  },
+  {
+    "id": 6,
+    "name": "Dr. Lisa Anderson",
+    "specialization": "General Medicine",
+    "email": "lisa.anderson@hospital.com",
+    "phone": "+1-555-1006",
+    "experience": 14,
+    "qualifications": ["MD", "ABIM"],
+    "department": "General Medicine",
+    "availability": "Mon-Fri, 8AM-5PM",
+    "consultationFee": 120
+  }
+]
+

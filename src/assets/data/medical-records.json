@@ -1,0 +1,119 @@
+[
+  {
+    "id": 1,
+    "patientId": 1,
+    "patientName": "John Doe",
+    "doctorId": 1,
+    "doctorName": "Dr. James Wilson",
+    "date": "2024-01-13",
+    "diagnosis": "Hypertension - Controlled",
+    "symptoms": ["High blood pressure", "Headaches"],
+    "prescription": [
+      {
+        "medication": "Lisinopril 10mg",
+        "dosage": "Once daily",
+        "duration": "30 days"
+      },
+      {
+        "medication": "Metformin 500mg",
+        "dosage": "Twice daily",
+        "duration": "30 days"
+      }
+    ],
+    "vitals": {
+      "bloodPressure": "130/85",
+      "heartRate": 72,
+      "temperature": "98.6°F",
+      "weight": "180 lbs"
+    },
+    "notes": "Patient's blood pressure is well controlled. Continue current medication."
+  },
+  {
+    "id": 2,
+    "patientId": 2,
+    "patientName": "Sarah Smith",
+    "doctorId": 2,
+    "doctorName": "Dr. Maria Garcia",
+    "date": "2024-01-10",
+    "diagnosis": "Asthma - Mild",
+    "symptoms": ["Shortness of breath", "Wheezing"],
+    "prescription": [
+      {
+        "medication": "Albuterol Inhaler",
+        "dosage": "As needed",
+        "duration": "90 days"
+      },
+      {
+        "medication": "Fluticasone 250mcg",
+        "dosage": "Twice daily",
+        "duration": "30 days"
+      }
+    ],
+    "vitals": {
+      "bloodPressure": "120/80",
+      "heartRate": 68,
+      "temperature": "98.4°F",
+      "weight": "135 lbs"
+    },
+    "notes": "Asthma symptoms are mild. Patient should avoid triggers."
+  },
+  {
+    "id": 3,
+    "patientId": 3,
+    "patientName": "Robert Johnson",
+    "doctorId": 1,
+    "doctorName": "Dr. James Wilson",
+    "date": "2024-01-14",
+    "diagnosis": "Heart Disease - Stable",
+    "symptoms": ["Chest discomfort", "Fatigue"],
+    "prescription": [
+      {
+        "medication": "Atorvastatin 20mg",
+        "dosage": "Once daily",
+        "duration": "30 days"
+      },
+      {
+        "medication": "Aspirin 81mg",
+        "dosage": "Once daily",
+        "duration": "Ongoing"
+      }
+    ],
+    "vitals": {
+      "bloodPressure": "140/90",
+      "heartRate": 75,
+      "temperature": "98.7°F",
+      "weight": "195 lbs"
+    },
+    "notes": "Heart condition is stable. Continue medication and lifestyle modifications."
+  },
+  {
+    "id": 4,
+    "patientId": 5,
+    "patientName": "Michael Brown",
+    "doctorId": 3,
+    "doctorName": "Dr. David Lee",
+    "date": "2024-01-08",
+    "diagnosis": "Osteoarthritis - Knee",
+    "symptoms": ["Knee pain", "Stiffness", "Reduced mobility"],
+    "prescription": [
+      {
+        "medication": "Ibuprofen 400mg",
+        "dosage": "Three times daily",
+        "duration": "14 days"
+      },
+      {
+        "medication": "Physical Therapy",
+        "dosage": "Twice weekly",
+        "duration": "6 weeks"
+      }
+    ],
+    "vitals": {
+      "bloodPressure": "125/82",
+      "heartRate": 70,
+      "temperature": "98.5°F",
+      "weight": "175 lbs"
+    },
+    "notes": "Knee arthritis diagnosed. Recommend physical therapy and pain management."
+  }
+]
+

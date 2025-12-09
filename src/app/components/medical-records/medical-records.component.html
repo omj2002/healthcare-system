@@ -1,0 +1,89 @@
+<div class="medical-records-container">
+  <div class="header">
+    <h1 class="page-title">Medical Records</h1>
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search medical records..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearch()"
+        class="search-input"
+      />
+      <span class="search-icon">🔍</span>
+    </div>
+  </div>
+
+  <div class="records-list">
+    <div *ngFor="let record of filteredRecords" class="record-card">
+      <div class="record-header">
+        <div class="record-main-info">
+          <h3>{{ record.patientName }}</h3>
+          <p class="record-doctor">Dr. {{ record.doctorName }}</p>
+          <p class="record-date">Date: {{ record.date }}</p>
+        </div>
+        <div class="diagnosis-badge">
+          <span>{{ record.diagnosis }}</span>
+        </div>
+      </div>
+
+      <div class="record-content">
+        <div class="record-section">
+          <h4>Symptoms</h4>
+          <div class="symptoms-list">
+            <span *ngFor="let symptom of record.symptoms" class="symptom-badge">
+              {{ symptom }}
+            </span>
+          </div>
+        </div>
+
+        <div class="record-section">
+          <h4>Vital Signs</h4>
+          <div class="vitals-grid">
+            <div class="vital-item">
+              <span class="vital-label">Blood Pressure</span>
+              <span class="vital-value">{{ record.vitals.bloodPressure }}</span>
+            </div>
+            <div class="vital-item">
+              <span class="vital-label">Heart Rate</span>
+              <span class="vital-value">{{ record.vitals.heartRate }} bpm</span>
+            </div>
+            <div class="vital-item">
+              <span class="vital-label">Temperature</span>
+              <span class="vital-value">{{ record.vitals.temperature }}</span>
+            </div>
+            <div class="vital-item">
+              <span class="vital-label">Weight</span>
+              <span class="vital-value">{{ record.vitals.weight }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="record-section">
+          <h4>Prescription</h4>
+          <div class="prescription-list">
+            <div *ngFor="let med of record.prescription" class="prescription-item">
+              <div class="prescription-main">
+                <strong>{{ med.medication }}</strong>
+                <span class="prescription-details">{{ med.dosage }} - {{ med.duration }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="record-section" *ngIf="record.notes">
+          <h4>Doctor's Notes</h4>
+          <p class="notes-text">{{ record.notes }}</p>
+        </div>
+      </div>
+
+      <div class="record-footer">
+        <a [routerLink]="['/patients', record.patientId]" class="link-btn">View Patient</a>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="filteredRecords.length === 0" class="empty-state">
+    <p>No medical records found matching your search criteria.</p>
+  </div>
+</div>
+
